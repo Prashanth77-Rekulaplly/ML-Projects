@@ -1,5 +1,6 @@
 import sys
-import logging
+##import logging
+from src.logger import logging
 
 ### for creating a function which will return the error message with file name and line number
 def error_message_detail(error,error_detail:sys):
@@ -24,7 +25,7 @@ class CustomException(Exception):
   
 
 ## IT is usef for checking the custom exception class is working or not
-'''  
+
 if __name__ == "__main__":
   
   try:
@@ -33,7 +34,7 @@ if __name__ == "__main__":
     logging.info("Divide by zero error")
     raise CustomException(e,sys)  
     
-    '''
+  
   
   
   

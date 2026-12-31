@@ -43,9 +43,6 @@ logging.basicConfig(
 
 ## It used to test the logging  file is working or not 
 ## For This we will use python .\src\logger.py
-'''
 if __name__ == "__main__":
   logging.info("Logging has started")
-  
-  '''
   
