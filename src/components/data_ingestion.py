@@ -23,6 +23,10 @@ from dataclasses import dataclass
 from src.components.data_transformation import DataTransformation
 from src.components.data_transformation import DataTransformationConfig 
 
+## Now import the ModelTrainer class and ModelTrainerConfig class from model_trainer.py file to use the trained model object and save it into the artifacts folder as model.pkl file.
+from src.components.model_trainer import ModelTrainerConfig
+from src.components.model_trainer import ModelTrainer
+
 ## Class variables store configuration values, such as file paths. The actual train-test splitting happens inside the data ingestion component's method. It measn Firstly we need the input data  and for output we wil use artifacts folder to store 
 
 @dataclass
@@ -81,20 +85,37 @@ class DataIngestion:
 
 ##".\.venv\Scripts\python.exe" -m src.components.data_ingestion
 
-##".\.venv\Scripts\python.exe" src/components/data_ingestion.py
+##".\.venv\Scripts\python.exe" src/components/data_ingestion.py      ## They will create the artifacts folder and save the train.csv and test.csv files in it. are been saved
 
-## And it Gitignore file we will add in the enviroment add artifacts/ ok
+## And it Gitignore file we will add in the enviroment add artifacts/ ok    
 
 
 
 
 
 ## To Run to combine the DataTransformation and DataIngestion we will use the below code in the main.py file.
-if __name__=="__main__":
-  obj=DataIngestion()
-  train_data,test_data=obj.initiate_data_ingestion()
+#if __name__=="__main__":
+ # obj=DataIngestion()
+  #train_data,test_data=obj.initiate_data_ingestion()
   
   ## Call the Dattransformation and initiate_data_transformation method to get the preprocessor object and save it into the artifacts folder as preprocessor.pkl file.
-  data_transformation=DataTransformation()
-  data_transformation.initiate_data_transformation(train_data,test_data)
+  ## data_transformation=DataTransformation()
+  ## data_transformation.initiate_data_transformation(train_data,test_data)
+  
+  ## python src/components/data_ingestion.py  In the Airfaacts folder u  will get preprocessor.pkl file ok
+  
+  
+  ## To Run the ModelTrainer  
+  
+  if __name__=="__main__":
+    obj= DataIngestion()
+    train_data,test_data=obj.initiate_data_ingestion()
+    
+    data_transformation=DataTransformation()
+    train_arr,test_arr,_=data_transformation.initiate_data_transformation(train_data,test_data)
+    
+    model_trainer=ModelTrainer()
+    print(model_trainer.initiate_model_trainer(train_arr,test_arr))
+
+
   
