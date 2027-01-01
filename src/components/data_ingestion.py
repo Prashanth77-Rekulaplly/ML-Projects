@@ -17,6 +17,12 @@ from sklearn.model_selection import train_test_split
 ##Now import the dataclass from dataclasses module to create a class for data ingestion configuration for class variables
 from dataclasses import dataclass
 
+
+## Now import the DataTransformation class and DataTransformationConfig class from data_transformation.py file to use the preprocessor object and save it into the artifacts folder as preprocessor.pkl file.
+
+from src.components.data_transformation import DataTransformation
+from src.components.data_transformation import DataTransformationConfig 
+
 ## Class variables store configuration values, such as file paths. The actual train-test splitting happens inside the data ingestion component's method. It measn Firstly we need the input data  and for output we wil use artifacts folder to store 
 
 @dataclass
@@ -64,9 +70,9 @@ class DataIngestion:
   
   
 ## To Run this we will use 
-if __name__=="__main__":
-  obj=DataIngestion()
-  obj.initiate_data_ingestion()
+##if __name__=="__main__":
+ ## obj=DataIngestion()
+  ##obj.initiate_data_ingestion()
   
   
   
@@ -78,3 +84,17 @@ if __name__=="__main__":
 ##".\.venv\Scripts\python.exe" src/components/data_ingestion.py
 
 ## And it Gitignore file we will add in the enviroment add artifacts/ ok
+
+
+
+
+
+## To Run to combine the DataTransformation and DataIngestion we will use the below code in the main.py file.
+if __name__=="__main__":
+  obj=DataIngestion()
+  train_data,test_data=obj.initiate_data_ingestion()
+  
+  ## Call the Dattransformation and initiate_data_transformation method to get the preprocessor object and save it into the artifacts folder as preprocessor.pkl file.
+  data_transformation=DataTransformation()
+  data_transformation.initiate_data_transformation(train_data,test_data)
+  
