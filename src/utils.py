@@ -7,7 +7,7 @@ import os
 
 from src.exception import CustomException
 from sklearn.metrics import r2_score
-
+from sklearn.model_selection import GridSearchCV
 
 def save_object(file_path, obj):
     try:
@@ -22,14 +22,26 @@ def save_object(file_path, obj):
 
 
 ## Now We Are Going to Perfrom model Evaluation and we will create a function called evaluate_models to evaluate the models and return the best model score and best model name.
-def evaluate_models(X_train, y_train, X_test, y_test, models):
+def evaluate_models(X_train, y_train, X_test, y_test, models,params):
     try:
         report = {}
 
         for i in range(len(list(models))):
             model = list(models.values())[i]
+            
+            parameter =params[list(models.keys())[i]]
 
-            model.fit(X_train, y_train)  # Train the model
+            #model.fit(X_train, y_train)  # Train the model
+            
+            gs=GridSearchCV(model,parameter,cv=3)  #Initialize the GridSearchCV with the model and parameters and cv=3 means 3 fold cross validation.
+            gs.fit(X_train,y_train)    # Fit the model with the training data and find the best parameters.
+            
+            
+            model.set_params(**gs.best_params_) # Set the best parameters to the model.
+            model.fit(X_train,y_train)  # Fit the model with the training data and best parameters.
+            
+            
+            
 
             y_train_pred = model.predict(X_train)  # Predict the model for train data
 

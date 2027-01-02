@@ -118,4 +118,5 @@ if __name__=="__main__":
   print(model_trainer.initiate_model_trainer(train_arr,test_arr))
 
 
-  
+  ## python src/components/data_ingestion.py  
+## 0.8804332983749565 r2 sscore i got   and observe that the  model.pkl file in the artifacts folder. was created  It is the best model which we will use for prediction in the future.
